@@ -1,6 +1,40 @@
-# FitTwin — Gym Coaching & 3D Avatar Platform
+# FitTwin (ApexGym): Gym Coaching & 3D Avatar Platform
 
-## Project Overview
+FitTwin is a gym website where you pick a specialised coach, build a training and nutrition plan, and watch your progress on a 3D avatar. It's built with vanilla HTML, CSS and JavaScript, with Three.js for the 3D parts.
+
+> 🚧 **Work in progress.** The status table below shows what's done.
+
+## 📊 Status
+
+| Page | File | Status |
+|---|---|---|
+| Home: hero with a rotating 3D anatomy model (GLB) | `index.html` | ✅ Done |
+| Coaches: 12 coaches, filters (specialty, service type, level, session, coach, price), profile modal, booking | `pages/coaches.html` | ✅ Done |
+| My Plan: multi-step plan builder with an animated background | `pages/plan.html` | ✅ UI done (logic inline) |
+| 3D Avatar: fat ↔ fit morph from sliders | `pages/avatar.html` | 🚧 Layout only (`avatar3d.js`, `avatar.js` to do) |
+| Progress: logs, badges, challenges | `pages/progress.html` | 🚧 Layout only (`progress.js` to do) |
+
+## 🚀 Run locally
+
+The 3D models are loaded with `fetch`, so use a local server:
+
+```bash
+git clone https://github.com/hossam43/FitTwin.git
+cd FitTwin
+npx serve .
+```
+
+## 🛠️ Tech
+
+HTML5, modular CSS (design tokens in `variables.css`), vanilla JavaScript, Three.js r128 + GLTFLoader, GSAP, Blender-exported `.glb` models.
+
+`tools/rename-css-vars.js` is a one-off Node script that migrates short CSS variable names (`--acc`, `--s1`…) to descriptive ones (`--color-accent`, `--color-surface`…): `node tools/rename-css-vars.js css/pages/coaches.css`.
+
+---
+
+## 🗺️ Build plan (original notes)
+
+### Project Overview
 FitTwin is an interactive gym website where users can:
 - Select specialized coaches
 - Create personalized workout and nutrition plans
@@ -475,3 +509,9 @@ how it differs from gym plans
 how to book easily
 
 The final result should feel like a premium fitness platform / personal trainer marketplace.
+
+---
+
+## 👤 Author
+
+**Hossam Ayman** · [Portfolio](https://master--hossam-ayman.netlify.app/) · [GitHub](https://github.com/hossam43)
